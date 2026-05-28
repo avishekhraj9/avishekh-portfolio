@@ -301,7 +301,8 @@ export default function Hero() {
 
           {/* Download Resume */}
           <motion.a
-            href="#"
+            href="/Avishekh_Raj_Resume.pdf"
+            download="Avishekh_Raj_Resume.pdf"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.97 }}
             className="group relative inline-flex items-center gap-2 rounded-full px-7 py-3 text-sm font-semibold text-slate-200 transition-colors hover:text-white"
