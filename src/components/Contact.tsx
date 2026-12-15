@@ -1,14 +1,19 @@
 'use client';
 
+import { profile } from '@/profile';
+
 import { useState } from 'react';
 import { motion, Variants } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { FaLinkedin, FaGithub } from 'react-icons/fa';
+import { FaInstagram, FaLinkedin, FaGithub } from 'react-icons/fa';
 import {
   HiOutlineMail,
   HiOutlinePhone,
   HiOutlineLocationMarker,
 } from 'react-icons/hi';
+
+const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
+const useEmailApp = !accessKey || accessKey === 'YOUR_ACCESS_KEY_HERE';
 
 const contactInfo = [
   {
@@ -21,12 +26,12 @@ const contactInfo = [
     icon: HiOutlinePhone,
     label: 'Phone',
     value: '+91-7004427156',
-    href: null,
+    href: 'tel:+917004427156',
   },
   {
     icon: HiOutlineLocationMarker,
     label: 'Location',
-    value: 'Bihar, India',
+    value: profile.location,
     href: null,
   },
 ];
@@ -35,14 +40,21 @@ const socialLinks = [
   {
     icon: FaLinkedin,
     label: 'LinkedIn',
-    href: 'https://linkedin.com/in/avishekh-raj-cse',
+    href: profile.linkedin,
     color: 'from-blue-500 to-blue-700',
     glow: 'hover:shadow-blue-500/40',
   },
   {
+    icon: FaInstagram,
+    label: 'Instagram',
+    href: profile.instagram,
+    color: 'from-fuchsia-600 to-orange-500',
+    glow: 'hover:shadow-pink-500/40',
+  },
+  {
     icon: FaGithub,
     label: 'GitHub',
-    href: 'https://github.com/Avishekhraj9',
+    href: profile.github,
     color: 'from-slate-400 to-slate-600',
     glow: 'hover:shadow-slate-400/40',
   },
@@ -84,18 +96,14 @@ export default function Contact() {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) return;
 
-    setIsSubmitting(true);
-    setErrorMessage(null);
-
-    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || 'YOUR_ACCESS_KEY_HERE';
-
-    if (accessKey === 'YOUR_ACCESS_KEY_HERE') {
-      // Simulate wait to make it feel responsive
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-      setIsSubmitting(false);
-      setErrorMessage("Key missing! Please create a .env.local file with NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY to receive messages.");
+    if (useEmailApp) {
+      const subject = encodeURIComponent('Portfolio message from ' + formData.name);
+      const body = encodeURIComponent([formData.message, '', formData.name, formData.email].join('\n'));
+      window.location.href = contactInfo[0].href + '?subject=' + subject + '&body=' + body;
       return;
     }
+    setIsSubmitting(true);
+    setErrorMessage(null);
 
     try {
       const response = await fetch('https://api.web3forms.com/submit', {
@@ -125,7 +133,7 @@ export default function Contact() {
       } else {
         setErrorMessage(data.message || 'Something went wrong. Please try again.');
       }
-    } catch (err) {
+    } catch {
       setErrorMessage('Failed to connect to email server. Please try again.');
     } finally {
       setIsSubmitting(false);
@@ -241,7 +249,7 @@ export default function Contact() {
             transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] as const }}
           >
             <form
-              className="relative rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-xl p-8 shadow-2xl min-h-[420px] flex flex-col justify-center"
+              className="relative panel rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-xl p-8 shadow-2xl min-h-[420px] flex flex-col justify-center"
               onSubmit={handleSubmit}
             >
               {/* Glass card inner glow */}
@@ -364,7 +372,7 @@ export default function Contact() {
                         Sending...
                       </>
                     ) : (
-                      'Send Message'
+                      useEmailApp ? 'Open email draft' : 'Send Message'
                     )}
                   </motion.button>
                   {errorMessage && (

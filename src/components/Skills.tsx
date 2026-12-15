@@ -29,19 +29,19 @@ const skillCategories: SkillCategory[] = [
     title: 'Programming Languages',
     icon: FaJava,
     color: 'from-blue-400 to-blue-600',
-    skills: ['Java', 'C++', 'Python', 'R Programming', 'SQL', 'C#'],
+    skills: ['C#', 'SQL', 'TypeScript', 'Python', 'Java', 'C++'],
   },
   {
     title: 'Frontend',
     icon: SiHtml5,
     color: 'from-cyan-400 to-cyan-600',
-    skills: ['HTML', 'CSS', 'Tailwind CSS'],
+    skills: ['Angular', 'HTML', 'CSS', 'Tailwind CSS'],
   },
   {
     title: 'Backend & ASP.NET',
     icon: SiDotnet,
     color: 'from-purple-400 to-purple-600',
-    skills: ['ASP.NET MVC5', 'REST APIs', '.NET', 'Backend Development'],
+    skills: ['.NET 8', 'ASP.NET Core', 'REST APIs', 'ASP.NET MVC5', 'LINQ'],
   },
   {
     title: 'Data Science & Analytics',
@@ -60,13 +60,13 @@ const skillCategories: SkillCategory[] = [
     title: 'Database',
     icon: SiMysql,
     color: 'from-amber-400 to-amber-600',
-    skills: ['MySQL', 'SQL Server'],
+    skills: ['SQL Server', 'MySQL', 'EF Core', 'ADO.NET', 'Query Optimization'],
   },
   {
     title: 'DevOps & Tools',
     icon: SiDocker,
     color: 'from-green-400 to-green-600',
-    skills: ['Docker', 'Jenkins', 'Git', 'GitHub', 'RStudio'],
+    skills: ['Microsoft Azure', 'Postman', 'Git', 'Linux', 'Docker', 'Jenkins'],
   },
   {
     title: 'Soft Skills',
@@ -129,7 +129,7 @@ function CategoryCard({ category }: { category: SkillCategory }) {
       variants={cardVariants}
       whileHover={{ y: -4 }}
       transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-      className="group relative flex flex-col gap-5 rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-md transition-all duration-300 hover:border-white/20 hover:shadow-[0_0_30px_-5px_rgba(255,255,255,0.06)]"
+      className="group relative flex flex-col gap-5 panel rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-md transition-all duration-300 hover:border-white/20 hover:shadow-[0_0_30px_-5px_rgba(255,255,255,0.06)]"
     >
       {/* Subtle glow on hover */}
       <div className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100">

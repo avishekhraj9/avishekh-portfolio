@@ -26,11 +26,43 @@ interface Project {
     hoverGlowColor: string;
   };
   github: string;
+  category: 'Applications' | 'Data & ML';
+  notes: string[];
 }
 
 const projects: Project[] = [
   {
-    title: 'Covid-19 Dashboard Analysis',
+    title: 'RetailPulse',
+    category: 'Applications',
+    notes: [
+      'Orders keep their history because the database blocks deletion of products referenced by past orders.',
+      'The MVC portal and REST API share the same business rules. I test those rules with xUnit and Moq.',
+      'EF Core handles data access for everyday operations, while ADO.NET runs reporting queries.',
+    ],
+    description:
+      'Built a .NET 8 platform for order and inventory analytics. The API, business rules and SQL Server data access live in separate layers using Clean Architecture.',
+    tech: ['C#', 'ASP.NET Core', 'EF Core', 'ADO.NET', 'SQL Server'],
+    accent: {
+      name: 'rose',
+      gradient: 'from-rose-500 to-pink-300',
+      border: 'border-rose-500/40',
+      text: 'text-rose-400',
+      glow: 'shadow-rose-500/20',
+      badge: 'border-rose-500/30 bg-rose-500/5',
+      badgeText: 'text-rose-300',
+      hoverBorderColor: 'rgba(244,63,94,0.4)',
+      hoverTextColor: 'rgb(251,113,133)',
+      hoverGlowColor: '0 4px 14px rgba(244,63,94,0.2)',
+    },
+    github: 'https://github.com/avishekhraj9/RetailPulse',
+  },
+  {
+    title: 'COVID-19 Dashboard',
+    category: 'Data & ML',
+    notes: [
+      'Tableau parameters let visitors change the view without editing the underlying spreadsheet.',
+      'The dashboard brings multiple charts together so visitors can compare patterns in the same dataset.',
+    ],
     description:
       'Built an interactive COVID-19 analysis dashboard using Tableau with multiple visualizations and parameterized datasets for data insights.',
     tech: ['Tableau', 'Excel'],
@@ -50,6 +82,11 @@ const projects: Project[] = [
   },
   {
     title: 'Stock Prediction System',
+    category: 'Data & ML',
+    notes: [
+      'I prepared historical prices in a Python notebook and trained an LSTM model on the sequence.',
+      'I plotted the predictions in Google Colab to examine the model’s output over time.',
+    ],
     description:
       'Developed a stock price prediction system using LSTM in Python on Google Colab with preprocessing, model training, and prediction visualization.',
     tech: ['Python', 'Machine Learning', 'LSTM', 'Google Colab'],
@@ -69,6 +106,11 @@ const projects: Project[] = [
   },
   {
     title: 'Food Ordering Application',
+    category: 'Applications',
+    notes: [
+      'A console menu lets customers choose items and review the cart before checkout.',
+      'The program totals the bill and calculates the change due from the amount paid.',
+    ],
     description:
       'Created a Java console-based food ordering application with cart management, billing, and change calculation system.',
     tech: ['Java'],
@@ -84,26 +126,7 @@ const projects: Project[] = [
       hoverTextColor: 'rgb(96,165,250)',
       hoverGlowColor: '0 4px 14px rgba(59,130,246,0.2)',
     },
-    github: 'https://github.com/Avishekhraj9',
-  },
-  {
-    title: 'ASP.NET MVC5 Application',
-    description:
-      'Developed web applications using ASP.NET MVC5 with backend logic, routing, and database integration.',
-    tech: ['ASP.NET MVC5', 'C#', 'SQL'],
-    accent: {
-      name: 'rose',
-      gradient: 'from-rose-500 to-pink-300',
-      border: 'border-rose-500/40',
-      text: 'text-rose-400',
-      glow: 'shadow-rose-500/20',
-      badge: 'border-rose-500/30 bg-rose-500/5',
-      badgeText: 'text-rose-300',
-      hoverBorderColor: 'rgba(244,63,94,0.4)',
-      hoverTextColor: 'rgb(251,113,133)',
-      hoverGlowColor: '0 4px 14px rgba(244,63,94,0.2)',
-    },
-    github: 'https://github.com/Avishekhraj9',
+    github: 'https://github.com/avishekhraj9/food-ordering-in-java.',
   },
 ];
 
@@ -185,7 +208,7 @@ function ProjectCard({
         transformStyle: 'preserve-3d',
       }}
       className={`
-        group relative overflow-hidden rounded-2xl
+        group relative overflow-hidden panel rounded-2xl
         border border-white/[0.06] bg-white/[0.03] backdrop-blur-xl
         transition-all duration-300 ease-out
         ${isHovered ? `translate-y-[-4px] ${project.accent.border} shadow-lg ${project.accent.glow}` : 'shadow-none'}
@@ -228,6 +251,15 @@ function ProjectCard({
           ))}
         </div>
 
+        {project.notes && (
+          <details className="implementation">
+            <summary>How it works</summary>
+            <ul className="list-disc pl-5 mt-3 space-y-3 text-sm text-slate-200">
+              {project.notes.map(note => <li key={note}>{note}</li>)}
+            </ul>
+          </details>
+        )}
+
         {/* github button */}
         <div className="mt-auto pt-2">
           <a
@@ -250,7 +282,7 @@ function ProjectCard({
             }}
           >
             <FaGithub className="text-base" />
-            View on GitHub
+            {project.github.endsWith('/Avishekhraj9') ? 'GitHub Profile' : 'View on GitHub'}
           </a>
         </div>
       </div>
@@ -262,10 +294,14 @@ function ProjectCard({
 /*  Projects — main section                                            */
 /* ------------------------------------------------------------------ */
 
+const filters = ['All', 'Applications', 'Data & ML'] as const;
+
 export default function Projects() {
+  const [filter, setFilter] = useState<typeof filters[number]>('All');
+  const visible = projects.filter(p => filter === 'All' || p.category === filter);
   const [headingRef, headingInView] = useInView({
     triggerOnce: true,
-    threshold: 0.3,
+    threshold: 0.1,
   });
 
   return (
@@ -283,21 +319,27 @@ export default function Projects() {
           variants={headingVariants}
           initial="hidden"
           animate={headingInView ? 'visible' : 'hidden'}
-          className="mb-16 text-center"
+          className="mb-7 text-center"
         >
           <h2 className="inline-block bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-4xl font-bold tracking-tight text-transparent sm:text-5xl">
             Featured Projects
           </h2>
           <p className="mx-auto mt-4 max-w-lg text-slate-500">
-            A selection of projects showcasing my skills across data analysis,
-            machine learning, and software development.
+            From a .NET inventory platform to interactive dashboards and forecasting models.
           </p>
         </motion.div>
 
-        {/* ---------- project grid ---------- */}
+        <div className="glass filters" role="group" aria-label="Filter projects">
+          {filters.map(label => (
+            <button key={label} aria-pressed={filter === label} onClick={() => setFilter(label)}>
+              {label}
+            </button>
+          ))}
+        </div>
+        <p className="sr-only" role="status">{visible.length} projects shown</p>
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-          {projects.map((project, i) => (
-            <ProjectCard key={project.title} project={project} index={i} />
+          {visible.map(project => (
+            <ProjectCard key={project.title} project={project} index={projects.indexOf(project)} />
           ))}
         </div>
       </div>
