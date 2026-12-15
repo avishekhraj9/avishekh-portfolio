@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Poppins } from "next/font/google";
+import { profile } from "@/profile";
 import "./globals.css";
 
 const inter = Inter({
@@ -15,14 +16,19 @@ const poppins = Poppins({
   display: "swap",
 });
 
+const title = `${profile.name} | ${profile.headline}`;
+
 export const metadata: Metadata = {
-  title: "Avishekh Raj | Data Analyst & ASP.NET Developer",
-  description:
-    "Passionate Computer Science Engineering student skilled in Data Science, Machine Learning, ASP.NET development, SQL, Docker, and backend technologies. Building scalable applications, data-driven solutions, and modern web systems.",
+  title,
+  description: profile.summary,
   keywords: [
     "Avishekh Raj",
     "Portfolio",
-    "Data Analyst",
+    "Wipro",
+    "C#",
+    "ASP.NET Core",
+    "Microsoft Azure",
+    "SQL Server",
     "ASP.NET Developer",
     "Machine Learning",
     "Data Science",
@@ -34,8 +40,8 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Avishekh Raj" }],
   openGraph: {
-    title: "Avishekh Raj | Data Analyst & ASP.NET Developer",
-    description: "Passionate CS Engineering student building data-driven solutions and scalable applications.",
+    title,
+    description: profile.summary,
     type: "website",
   },
 };

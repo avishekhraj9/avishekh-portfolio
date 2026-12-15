@@ -1,12 +1,13 @@
 'use client';
 
+import { profile } from '@/profile';
+
 import { motion } from 'framer-motion';
-import { FaLinkedin, FaGithub } from 'react-icons/fa';
+import { FaInstagram, FaLinkedin, FaGithub } from 'react-icons/fa';
 import { HiOutlineMail } from 'react-icons/hi';
 
 const navLinks = [
   { label: 'Home', href: '#home' },
-  { label: 'About', href: '#about' },
   { label: 'Skills', href: '#skills' },
   { label: 'Projects', href: '#projects' },
   { label: 'Contact', href: '#contact' },
@@ -16,7 +17,12 @@ const socials = [
   {
     icon: FaLinkedin,
     label: 'LinkedIn',
-    href: 'https://linkedin.com/in/avishekh-raj-cse',
+    href: profile.linkedin,
+  },
+  {
+    icon: FaInstagram,
+    label: 'Instagram',
+    href: profile.instagram,
   },
   {
     icon: FaGithub,

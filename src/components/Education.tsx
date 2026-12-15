@@ -17,9 +17,19 @@ interface EducationEntry {
 
 const educationData: EducationEntry[] = [
   {
+    institution: 'Indian Institute of Technology, Patna',
+    degree: 'Master of Technology in Computer Science',
+    score: 'Jun 2026 – Present',
+    scoreLabel: 'Dates',
+    iconColor: '#a78bfa',
+    glowColor: 'rgba(167, 139, 250, 0.4)',
+    gradientFrom: 'from-violet-400',
+    gradientTo: 'to-blue-400',
+  },
+  {
     institution: 'Lovely Professional University',
-    degree: 'Bachelor of Technology in Computer Science and Engineering',
-    score: '8.00',
+    degree: 'Bachelor of Technology in Computer Science · Aug 2022 – Jul 2025',
+    score: '8.2',
     scoreLabel: 'CGPA',
     iconColor: '#3b82f6',
     glowColor: 'rgba(59, 130, 246, 0.4)',
@@ -89,7 +99,7 @@ function TimelineCard({
         }`}
       >
         <div
-          className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.03] p-6 backdrop-blur-xl
+          className="relative overflow-hidden panel rounded-2xl border border-white/[0.08] bg-white/[0.03] p-6 backdrop-blur-xl
                      transition-all duration-500 hover:border-white/[0.15] hover:bg-white/[0.06]
                      hover:shadow-[0_8px_32px_rgba(0,0,0,0.3)]"
         >

@@ -145,7 +145,7 @@ export default function Achievements() {
               <motion.div
                 key={index}
                 variants={cardVariants}
-                className={`group relative flex flex-col items-center rounded-2xl border border-white/[0.06] bg-white/[0.03] px-8 py-10 text-center backdrop-blur-xl transition-all duration-500 ${achievement.shadowColor} hover:shadow-2xl hover:-translate-y-2 hover:border-white/[0.12]`}
+                className={`group relative flex flex-col items-center panel rounded-2xl border border-white/[0.06] bg-white/[0.03] px-8 py-10 text-center backdrop-blur-xl transition-all duration-500 ${achievement.shadowColor} hover:shadow-2xl hover:-translate-y-2 hover:border-white/[0.12]`}
               >
                 {/* Top gradient accent line */}
                 <div

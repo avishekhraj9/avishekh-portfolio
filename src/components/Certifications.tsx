@@ -13,6 +13,18 @@ interface Certification {
 
 const certifications: Certification[] = [
   {
+    name: 'C# in 6 Hours: From Beginner to Pro!',
+    issuer: 'Udemy · Aug 2026',
+    gradient: 'from-violet-500 to-purple-600',
+    glowColor: 'hover:shadow-violet-500/20',
+  },
+  {
+    name: 'Foundational C# with Microsoft',
+    issuer: 'freeCodeCamp · Jul 2026',
+    gradient: 'from-cyan-500 to-blue-600',
+    glowColor: 'hover:shadow-cyan-500/20',
+  },
+  {
     name: 'R Programming',
     issuer: 'Coursera',
     gradient: 'from-cyan-500 to-blue-600',
@@ -110,7 +122,7 @@ export default function Certifications() {
 
         {/* Cards Grid */}
         <motion.div
-          className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
+          className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
           variants={containerVariants}
           initial="hidden"
           animate={inView ? 'visible' : 'hidden'}
@@ -119,7 +131,7 @@ export default function Certifications() {
             <motion.div
               key={index}
               variants={cardVariants}
-              className={`group relative rounded-2xl border border-white/[0.06] bg-white/[0.03] p-6 backdrop-blur-xl transition-all duration-500 ${cert.glowColor} hover:shadow-2xl hover:-translate-y-1 hover:border-white/[0.12]`}
+              className={`group relative panel rounded-2xl border border-white/[0.06] bg-white/[0.03] p-6 backdrop-blur-xl transition-all duration-500 ${cert.glowColor} hover:shadow-2xl hover:-translate-y-1 hover:border-white/[0.12]`}
             >
               {/* Gradient accent — left border */}
               <div
