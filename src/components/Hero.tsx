@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react';
 import { FiArrowDown, FiArrowUpRight, FiDownload, FiInstagram, FiMail, FiMapPin, FiPause, FiPlay } from 'react-icons/fi';
 import { FaGithub, FaLinkedinIn } from 'react-icons/fa';
-import AlpineMotion from './AlpineMotion';
 import QuickMenu from './QuickMenu';
 import { profile } from '@/profile';
 
@@ -27,8 +26,6 @@ export default function Hero() {
   const motionLabel = paused ? 'Play animation' : 'Pause animation';
   return (
     <section id="home" className="intro" data-paused={paused}>
-      <div className="landscape" aria-hidden="true" />
-      <AlpineMotion />
       <div className="intro-copy">
         <p className="place glass"><FiMapPin /> Hyderabad, India <HyderabadTime /></p>
         <h1>{profile.name}</h1>
