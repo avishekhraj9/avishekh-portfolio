@@ -1,4 +1,5 @@
 import Navbar from '@/components/Navbar';
+import Ride from '@/components/Ride';
 import Hero from '@/components/Hero';
 import Skills from '@/components/Skills';
 import Projects from '@/components/Projects';
@@ -16,6 +17,7 @@ export default function Home() {
       <Navbar />
       <main className="relative overflow-hidden">
         <Hero />
+        <Ride />
         <Projects />
         <Skills />
         <Experience />

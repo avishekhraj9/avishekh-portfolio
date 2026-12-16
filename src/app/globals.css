@@ -14,13 +14,12 @@ button { cursor: pointer; }
 ::selection { background: #5585b6; color: white; }
 
 :root { --ice: #e8fbff; --code: ui-monospace, "SFMono-Regular", Menlo, monospace; }
-.landscape {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background: #071924 url('/alpine.png') 72% center / cover no-repeat;
-}
 main { isolation: isolate; }
+html body {
+  background: radial-gradient(ellipse at 35% 0%,#1b4758,transparent 70%),
+    linear-gradient(135deg,#0a202f,#071629 62%,#0a3037);
+  background-attachment: fixed;
+}
 .intro {
   min-height: 100svh;
   position: relative;
@@ -30,7 +29,7 @@ main { isolation: isolate; }
   background: linear-gradient(90deg, #051835ab, #0a1c3970 38%, transparent 74%),
               linear-gradient(0deg,#020911bc,transparent 32%);
 }
-.glass, .panel {
+.glass {
   border: 1px solid #ffffff4f;
   background: linear-gradient(130deg,#ffffff29,transparent 46%,#ffffff14), #12244142;
   box-shadow: inset 0 1px 1px #ffffff73, inset 1px 0 3px #ffffff26, inset 0 -2px 3px #ffffff1c, 0 8px 26px #03112721;
@@ -87,7 +86,7 @@ main { isolation: isolate; }
 
 /* Darker glass keeps longer passages readable over the ridgelines. */
 main section:not(.intro) {
-  background-color: #071631b8;
+  background-color: #071631ba;
   padding-block: clamp(64px, 8vw, 106px);
   scroll-margin-top: 48px;
 }
@@ -117,7 +116,7 @@ footer { background: #050e17; }
   .scrim { display: block; position: fixed; inset: 0; background: #03183355; z-index: -1; }
 }
 @media (max-width: 760px) {
-  .landscape { background-position: 91% center; }
+
   .intro {
     align-items: flex-end;
     padding-top: 160px;
@@ -203,18 +202,11 @@ html:has(.palette[open]) { overflow: hidden; }
 .motion-toggle:hover { background-color: #ffffff38; }
 .alpine-motion { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .intro-copy { position: relative; }
-.flock { position: absolute; top: 21%; animation: glide 42s linear infinite -10s; }
+.flock { position: absolute; width: 100%; top: 14%; animation: glide 26s linear infinite -6s; }
+.flock + .flock { top: 19%; animation-delay: -19s; }
+.flock + .flock svg { scale: .62; }
 .flock svg { position: absolute; fill: #0c2044; animation: soar 5s ease-in-out infinite alternate; }
 .flock g { transform-origin: 50% 75%; animation: wings 2.8s ease-in-out infinite; }
-.alpine-motion i {
-  position: absolute;
-  width: var(--size);
-  height: var(--size);
-  border-radius: 50%;
-  background: #fff7dd;
-  box-shadow: 0 0 5px #fff, 0 0 12px 2px #ffc48d;
-  animation: float-light linear infinite;
-}
 .explore svg { animation: nudge 2s ease-in-out infinite; }
 .actions a { position: relative; overflow: hidden; }
 .actions a::after {
@@ -226,34 +218,211 @@ html:has(.palette[open]) { overflow: hidden; }
   pointer-events: none;
 }
 .actions a:is(:hover,:focus-visible)::after { animation: glint .8s ease-out; }
-.intro[data-paused=true] :is(.alpine-motion *, .explore svg),
+.intro[data-paused=true] ~ .ride .flock,
+.intro[data-paused=true] ~ .ride .flock *,
+.intro[data-paused=true] ~ .ride .grazing-deer *,
+.intro[data-paused=true] .explore svg,
 .intro[data-paused=true] .actions a::after { animation-play-state: paused; }
 @keyframes glide {
-  from { transform: translate(102vw,3vh); }
-  to { transform: translate(-140px,-6vh); }
+  from { transform: translate(100%,1vh); }
+  to { transform: translate(-130px,-3vh); }
 }
 @keyframes soar { to { transform: translateY(-9px) rotate(-8deg); } }
 @keyframes wings {
   0%, 40%, 80%, 100% { transform: scaleY(.9); }
   20%, 60% { transform: scaleY(-.5); }
 }
-@keyframes float-light {
-  0% { opacity: 0; transform: translate(0,8vh); }
-  30% { opacity: .75; }
-  60% { opacity: .28; }
-  78% { opacity: .55; }
-  100% { opacity: 0; transform: translate(var(--drift),-28vh); }
-}
 @keyframes nudge { 50% { transform: translateY(5px); } }
 @keyframes glint { to { transform: translateX(110%); } }
 @media (max-width: 760px) {
-  .flock { top: 24%; animation-duration: 28s; }
+  .flock { top: 16%; }
   .flock svg { scale: .72; }
   .motion-toggle { width: 40px; height: 40px; }
   .intro-tools { gap: 6px; }
-  .alpine-motion i:nth-child(even) { display: none; }
 }
 @media (max-width: 380px) { .quick span { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   .alpine-motion, .motion-toggle { display: none; }
+}
+
+/* One continuous landscape, with the same color treatment from home to contact. */
+.ride {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: 54%;
+  pointer-events: none;
+  z-index: -1;
+  transform-origin: right top;
+  background: #142947 url('/pahalgam-road.png') center / 100% 100% no-repeat;
+  transform: scale(1.06);
+  mask-image: linear-gradient(90deg,transparent,#0004 13%,black 32%);
+}
+.ride::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,#1026454d,transparent 36%,#052c3826 68%,#03172a80);
+}
+.ride canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.grazing-deer {
+  position: absolute;
+  left: 38%;
+  top: 48.7%;
+  width: min(10%, 9svh);
+  transform: translateY(-94%);
+  overflow: visible;
+}
+@media (max-width: 899px) {
+  .grazing-deer { left: 65.5%; top: 46.2%; width: min(11%, 8svh); }
+}
+.doe { --cycle: 8.6s; --offset: -1.2s; }
+.yearling { --cycle: 6.9s; --offset: -4s; }
+.deer-neck, .deer-head {
+  transform-origin: 72px 32px;
+  animation: graze var(--cycle) ease-in-out var(--offset) infinite;
+}
+.deer-head {
+  transform-origin: 101px 73px;
+  animation-name: muzzle;
+  animation-delay: calc(var(--offset) + 110ms);
+}
+.deer-jaw { transform-origin: 99px 83px; animation: chew .68s ease-in-out infinite; }
+.yearling .deer-jaw { animation-duration: .54s; }
+@keyframes graze {
+  0%, 22%, 46%, 82%, 100% { transform: rotate(0deg); }
+  13%, 38%, 91% { transform: rotate(-5deg); }
+  59%, 67% { transform: rotate(-24deg); }
+  72% { transform: rotate(-20deg); }
+}
+@keyframes muzzle {
+  0%, 23%, 44%, 82%, 100% { transform: rotate(0deg); }
+  11%, 32%, 89% { transform: rotate(-7deg); }
+  59%, 70% { transform: rotate(-14deg); }
+  76% { transform: rotate(5deg); }
+}
+@keyframes chew { 50% { transform: rotate(6deg); } }
+.tourer {
+  position: absolute;
+  width: 200px;
+  height: 300px;
+  transform-origin: center bottom;
+  transform: scale(0);
+  will-change: transform;
+  background: url('/dominar-front.png') center / contain no-repeat;
+}
+.tourer::before {
+  content: "";
+  position: absolute;
+  inset: 94% 3% -6%;
+  z-index: -1;
+  background: radial-gradient(ellipse,#050b10df,transparent 70%);
+}
+main #projects .panel .font-mono { color: #a4e9e6; opacity: 1; }
+main .panel {
+  background: linear-gradient(138deg,#d2fff812,#081d3305 45%,#62e0ca0a);
+  -webkit-backdrop-filter: blur(2px) saturate(115%);
+  backdrop-filter: blur(2px) saturate(115%);
+  border: 1px solid #d2faff35;
+  border-top-color: #ecffff68;
+  border-left-color: #c2edff49;
+  box-shadow: inset 0 1px 1px #ffffff18, 0 8px 24px #00101d14;
+  text-shadow: 0 1px 3px #031220ea, 0 0 9px #0312209e;
+}
+main .panel :is(.text-slate-400,.text-slate-300,.text-slate-500) { color: #edf7fc; }
+main section h2, footer > div > a:first-child {
+  background: linear-gradient(110deg,#fff 20%,#a6f1ef 95%);
+  background-clip: text;
+  color: transparent;
+}
+main section:not(.intro) :is(.bg-gradient-to-r,.bg-gradient-to-br):not(.bg-clip-text,.inset-0),
+footer > div:first-child {
+  background-image: linear-gradient(115deg,#26769a,#12887d);
+}
+main section:not(.intro) .bg-clip-text:not(h2) {
+  background-image: linear-gradient(110deg,#a6f1ef,#b9d8ff);
+}
+@media (min-width: 900px) {
+  .intro, main section:not(.intro) { background: transparent; }
+  main section:not(.intro) {
+    padding-inline: clamp(28px,4vw,76px) 45vw;
+    padding-block: clamp(55px,6vw,96px);
+  }
+  body footer { width: 54%; background: transparent; }
+  #projects > div > .grid, #skills > div > .grid,
+  #certifications > div > .grid, #achievements > div > .grid,
+  #training > div > .grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+  #achievements .panel:last-child, #skills .panel:last-child, #certifications .panel:last-child { grid-column: 1 / -1; }
+  #contact > div > .grid { grid-template-columns: 1fr; }
+  #contact .panel { min-height: auto; }
+  main section:not(.intro) .panel { padding: clamp(18px,1.8vw,32px); }
+  #projects .panel > div:first-child { display: none; }
+  #projects .panel > div:last-child { padding: 0; }
+}
+@media (min-width: 900px) and (max-width: 1179px) {
+  #projects > div > .grid, #training > div > .grid { display: flex; flex-direction: column; }
+  #education h3 { font-size: 1rem; }
+  #skills > div > .grid, #certifications > div > .grid, #achievements > div > .grid { grid-template-columns: minmax(0,1fr); }
+}
+/* Keep the scenery behind the portfolio from the introduction to the footer. */
+@media (min-width: 900px) {
+  main::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background: linear-gradient(90deg,#07192be8,#092239b8 42%,#06182d 68%),
+                url('/pahalgam.png') center / cover;
+  }
+}
+@media (max-width: 899px) {
+  .ride {
+    width: 100%;
+    mask-image: none;
+    background: #142947 url('/lidder-road.png') center / 100% 100% no-repeat;
+  }
+  .ride::after {
+    background: linear-gradient(90deg,#031629c9 0%,#07193291 55%,transparent 75%),
+                linear-gradient(0deg,#0315297a,transparent 36%,transparent 78%,#07193248);
+  }
+  .intro, main section:not(.intro) {
+    background: transparent;
+    padding-inline: 4vw 35vw;
+    text-shadow: 0 1px 7px #02121f;
+  }
+  .intro { align-items: center; padding-block: max(115px,17svh) 130px; }
+  .intro h1 { font-size: min(10.8vw,78px); }
+  .intro-copy { min-width: 0; }
+  .intro .explore { display: none; }
+  .intro .actions { flex-wrap: wrap; gap: 8px; }
+  .actions a { padding-inline: 12px; font-size: 13px; gap: 6px; }
+  main section:not(.intro) { padding-block: 48px; scroll-margin-top: 50px; }
+  main section:not(.intro) h2 { font-size: clamp(25px,6.9vw,42px); text-shadow: none; }
+  main section:not(.intro) .panel { padding: clamp(14px,3.6vw,24px); }
+  #projects .panel > div:last-child { padding: 0; }
+  #projects .panel > div:first-child { display: none; }
+  main section:not(.intro) > div > .grid { display: flex; flex-direction: column; }
+  main section:not(.intro) :is(p,h3,span,a,button) { overflow-wrap: anywhere; }
+  .filters { gap: 0; padding: 3px; font-size: 12px; }
+  .filters button { padding-inline: clamp(4px,1.8vw,14px); font-size: clamp(11px,3vw,14px); }
+  #contact .group { gap: 8px; }
+  #contact .group > span { width: 32px; height: 32px; }
+  #contact .group p { font-size: 13px; }
+  #contact input, #contact textarea { min-width: 0; padding-inline: 10px; }
+  body footer { width: 70%; background: transparent; }
+  footer > div:last-child { padding-inline: 12px; }
+  footer > div > .flex { gap: 10px; }
+}
+@media (max-width: 540px) {
+  .intro { align-items: flex-end; }
+  .intro .place { flex-wrap: wrap; font-size: 11px; gap: 4px; padding-inline: 9px; }
+  .intro .city-time { padding-left: 6px; }
+  .intro .role { font-size: 18px; }
+  .summary { font-size: 14px; }
+  .intro .actions a { padding-inline: 9px; font-size: 12px; height: 44px; }
+  .intro .actions svg { font-size: 14px; }
+  #education .ml-12 { margin-left: 14px; }
+  main section:not(.intro) .panel h3 { font-size: 17px; }
+  main section:not(.intro) p { font-size: 14px; }
+  #skills .panel .gap-3 { gap: 7px; }
+  #skills .panel .shrink-0 { width: 30px; height: 30px; }
 }
