@@ -29,7 +29,7 @@ const skillCategories: SkillCategory[] = [
     title: 'Programming Languages',
     icon: FaJava,
     color: 'from-blue-400 to-blue-600',
-    skills: ['C#', 'SQL', 'TypeScript', 'Python', 'Java', 'C++'],
+    skills: ['C#', 'SQL', 'TypeScript', 'Python', 'Java', 'R'],
   },
   {
     title: 'Frontend',
@@ -41,7 +41,7 @@ const skillCategories: SkillCategory[] = [
     title: 'Backend & ASP.NET',
     icon: SiDotnet,
     color: 'from-purple-400 to-purple-600',
-    skills: ['.NET 8', 'ASP.NET Core', 'REST APIs', 'ASP.NET MVC5', 'LINQ'],
+    skills: ['.NET 8', 'ASP.NET Core', 'REST APIs', 'ASP.NET Web API', 'ASP.NET MVC', 'LINQ'],
   },
   {
     title: 'Data Science & Analytics',
@@ -54,19 +54,20 @@ const skillCategories: SkillCategory[] = [
       'Data Visualization',
       'Excel',
       'Google Colab',
+      'RStudio',
     ],
   },
   {
     title: 'Database',
     icon: SiMysql,
     color: 'from-amber-400 to-amber-600',
-    skills: ['SQL Server', 'MySQL', 'EF Core', 'ADO.NET', 'Query Optimization'],
+    skills: ['SQL Server', 'MySQL', 'Entity Framework Core', 'ADO.NET', 'Query Optimization'],
   },
   {
-    title: 'DevOps & Tools',
+    title: 'Cloud, Tools & Testing',
     icon: SiDocker,
     color: 'from-green-400 to-green-600',
-    skills: ['Microsoft Azure', 'Postman', 'Git', 'Linux', 'Docker', 'Jenkins'],
+    skills: ['Microsoft Azure', 'Postman', 'Git', 'Linux', 'Docker', 'xUnit', 'Moq'],
   },
   {
     title: 'Soft Skills',

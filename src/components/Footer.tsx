@@ -32,7 +32,7 @@ const socials = [
   {
     icon: HiOutlineMail,
     label: 'Email',
-    href: 'mailto:avishekrajs9f@gmail.com',
+    href: `mailto:${profile.email}`,
   },
 ];
 

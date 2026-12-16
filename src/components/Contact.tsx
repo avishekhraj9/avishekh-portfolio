@@ -19,8 +19,8 @@ const contactInfo = [
   {
     icon: HiOutlineMail,
     label: 'Email',
-    value: 'avishekrajs9f@gmail.com',
-    href: 'mailto:avishekrajs9f@gmail.com',
+    value: profile.email,
+    href: `mailto:${profile.email}`,
   },
   {
     icon: HiOutlinePhone,

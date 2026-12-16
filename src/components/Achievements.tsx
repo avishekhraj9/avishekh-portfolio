@@ -27,8 +27,8 @@ const achievements: Achievement[] = [
     shadowColor: 'hover:shadow-amber-500/25',
   },
   {
-    title: "Dean's Top 10% Students",
-    emphasis: 'Award',
+    title: "Dean’s Recognition · Top 10%",
+    emphasis: 'Lovely Professional University',
     icon: HiTrophy,
     gradient: 'from-violet-400 to-purple-600',
     glowColor: 'rgba(139, 92, 246, 0.15)',
@@ -36,7 +36,7 @@ const achievements: Achievement[] = [
     shadowColor: 'hover:shadow-violet-500/25',
   },
   {
-    title: 'Tech-a-Thon Hackathon',
+    title: 'Tech-a-Thon Participant',
     emphasis: 'iNeuron',
     icon: HiCodeBracket,
     gradient: 'from-cyan-400 to-sky-600',

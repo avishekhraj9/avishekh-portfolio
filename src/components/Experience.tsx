@@ -13,9 +13,9 @@ export default function Experience() {
             .NET Developer at Wipro
           </h3>
           <ul className="mt-5 list-disc space-y-2 pl-5 leading-relaxed text-slate-300">
-            <li>Develop and maintain enterprise applications with ASP.NET and ASP.NET Web API.</li>
-            <li>Use Microsoft Azure services to modernize existing applications.</li>
-            <li>Test API requests in Postman, validate responses and investigate errors.</li>
+            <li>Develop enterprise applications and REST APIs using C#, ASP.NET and ASP.NET Web API.</li>
+            <li>Use Microsoft Azure services to modernize existing applications and build cloud-based features.</li>
+            <li>Test API requests in Postman, validate response data and reproduce errors for debugging.</li>
           </ul>
         </article>
       </div>
