@@ -33,7 +33,7 @@ export default function Hero() {
         <p className="place glass"><FiMapPin /> Hyderabad, India <HyderabadTime /></p>
         <h1>{profile.name}</h1>
         <p className="role">{profile.headline}</p>
-        <p className="summary">I build APIs with C# and ASP.NET Core, study computer science at IIT Patna, and travel whenever I can.</p>
+        <p className="summary">I build APIs with C# and ASP.NET Core, pursue an M.Tech in Computer Science at IIT Patna, and travel whenever I can.</p>
         <div className="actions">
           <a href="#projects" className="primary">View projects <FiArrowUpRight /></a>
           <a href="/Avishekh_Raj_Resume.pdf" download className="glass">Resume <FiDownload /></a>
@@ -44,7 +44,7 @@ export default function Hero() {
           <a className="glass" href={profile.github} aria-label="GitHub" target="_blank" rel="noopener noreferrer"><FaGithub /></a>
           <a className="glass" href={profile.linkedin} aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><FaLinkedinIn /></a>
           <a className="glass" href={profile.instagram} aria-label="Instagram" target="_blank" rel="noopener noreferrer"><FiInstagram /></a>
-          <a className="glass" href="mailto:avishekrajs9f@gmail.com" aria-label="Email Avishekh"><FiMail /></a>
+          <a className="glass" href={`mailto:${profile.email}`} aria-label="Email Avishekh"><FiMail /></a>
         </div>
         <a href="#projects" className="explore">Scroll to explore <FiArrowDown /></a>
         <div className="intro-tools">

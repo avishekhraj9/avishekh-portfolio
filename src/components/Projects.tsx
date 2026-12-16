@@ -11,6 +11,7 @@ import { FaGithub } from 'react-icons/fa';
 
 interface Project {
   title: string;
+  date: string;
   description: string;
   tech: string[];
   accent: {
@@ -33,6 +34,7 @@ interface Project {
 const projects: Project[] = [
   {
     title: 'RetailPulse',
+    date: 'Apr 2026',
     category: 'Applications',
     notes: [
       'Orders keep their history because the database blocks deletion of products referenced by past orders.',
@@ -40,8 +42,8 @@ const projects: Project[] = [
       'EF Core handles data access for everyday operations, while ADO.NET runs reporting queries.',
     ],
     description:
-      'Built a .NET 8 platform for order and inventory analytics. The API, business rules and SQL Server data access live in separate layers using Clean Architecture.',
-    tech: ['C#', 'ASP.NET Core', 'EF Core', 'ADO.NET', 'SQL Server'],
+      'Built a .NET 8 REST API and an MVC admin portal to process orders and track inventory.',
+    tech: ['C#', '.NET 8', 'ASP.NET Core', 'EF Core', 'ADO.NET', 'SQL Server', 'xUnit', 'Moq'],
     accent: {
       name: 'rose',
       gradient: 'from-rose-500 to-pink-300',
@@ -58,13 +60,14 @@ const projects: Project[] = [
   },
   {
     title: 'COVID-19 Dashboard',
+    date: 'Mar 2024',
     category: 'Data & ML',
     notes: [
       'Tableau parameters let visitors change the view without editing the underlying spreadsheet.',
       'The dashboard brings multiple charts together so visitors can compare patterns in the same dataset.',
     ],
     description:
-      'Built an interactive COVID-19 analysis dashboard using Tableau with multiple visualizations and parameterized datasets for data insights.',
+      'Prepared COVID-19 data in Excel and built interactive Tableau charts with adjustable parameters.',
     tech: ['Tableau', 'Excel'],
     accent: {
       name: 'cyan',
@@ -81,14 +84,15 @@ const projects: Project[] = [
     github: 'https://github.com/Avishekhraj9',
   },
   {
-    title: 'Stock Prediction System',
+    title: 'Stock Price Prediction',
+    date: 'Mar 2023',
     category: 'Data & ML',
     notes: [
       'I prepared historical prices in a Python notebook and trained an LSTM model on the sequence.',
       'I plotted the predictions in Google Colab to examine the model’s output over time.',
     ],
     description:
-      'Developed a stock price prediction system using LSTM in Python on Google Colab with preprocessing, model training, and prediction visualization.',
+      'Trained an LSTM model on historical stock prices and plotted its predictions in Google Colab.',
     tech: ['Python', 'Machine Learning', 'LSTM', 'Google Colab'],
     accent: {
       name: 'purple',
@@ -103,30 +107,6 @@ const projects: Project[] = [
       hoverGlowColor: '0 4px 14px rgba(168,85,247,0.2)',
     },
     github: 'https://github.com/Avishekhraj9',
-  },
-  {
-    title: 'Food Ordering Application',
-    category: 'Applications',
-    notes: [
-      'A console menu lets customers choose items and review the cart before checkout.',
-      'The program totals the bill and calculates the change due from the amount paid.',
-    ],
-    description:
-      'Created a Java console-based food ordering application with cart management, billing, and change calculation system.',
-    tech: ['Java'],
-    accent: {
-      name: 'blue',
-      gradient: 'from-blue-500 to-blue-300',
-      border: 'border-blue-500/40',
-      text: 'text-blue-400',
-      glow: 'shadow-blue-500/20',
-      badge: 'border-blue-500/30 bg-blue-500/5',
-      badgeText: 'text-blue-300',
-      hoverBorderColor: 'rgba(59,130,246,0.4)',
-      hoverTextColor: 'rgb(96,165,250)',
-      hoverGlowColor: '0 4px 14px rgba(59,130,246,0.2)',
-    },
-    github: 'https://github.com/avishekhraj9/food-ordering-in-java.',
   },
 ];
 
@@ -231,7 +211,7 @@ function ProjectCard({
           <span
             className={`mb-2 inline-block font-mono text-xs font-medium tracking-widest ${project.accent.text} opacity-70`}
           >
-            {number}
+            {number} · {project.date}
           </span>
           <h3 className="text-xl font-bold text-white">{project.title}</h3>
         </div>
@@ -336,8 +316,8 @@ export default function Projects() {
             </button>
           ))}
         </div>
-        <p className="sr-only" role="status">{visible.length} projects shown</p>
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+        <p className="sr-only" role="status">{visible.length} {visible.length === 1 ? 'project' : 'projects'} shown</p>
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 md:[&>*:only-child]:col-span-2 md:[&>*:first-child:nth-last-child(3)]:col-span-2">
           {visible.map(project => (
             <ProjectCard key={project.title} project={project} index={projects.indexOf(project)} />
           ))}

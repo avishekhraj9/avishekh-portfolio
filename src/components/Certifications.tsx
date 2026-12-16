@@ -26,25 +26,19 @@ const certifications: Certification[] = [
   },
   {
     name: 'R Programming',
-    issuer: 'Coursera',
+    issuer: 'Coursera · May 2024',
     gradient: 'from-cyan-500 to-blue-600',
     glowColor: 'hover:shadow-cyan-500/20',
   },
   {
     name: 'Data Visualization with Tableau',
-    issuer: 'Coursera',
+    issuer: 'Coursera · Apr 2024',
     gradient: 'from-violet-500 to-purple-600',
     glowColor: 'hover:shadow-violet-500/20',
   },
   {
-    name: 'Building Applications using ASP.NET MVC5',
-    issuer: 'Microsoft',
-    gradient: 'from-emerald-500 to-teal-600',
-    glowColor: 'hover:shadow-emerald-500/20',
-  },
-  {
     name: 'Java Certification',
-    issuer: 'HackerRank',
+    issuer: 'HackerRank · May 2023',
     gradient: 'from-amber-500 to-orange-600',
     glowColor: 'hover:shadow-amber-500/20',
   },

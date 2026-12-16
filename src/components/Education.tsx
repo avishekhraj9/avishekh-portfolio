@@ -8,7 +8,7 @@ interface EducationEntry {
   institution: string;
   degree: string;
   score: string;
-  scoreLabel: string;
+  dates: string;
   iconColor: string;
   glowColor: string;
   gradientFrom: string;
@@ -17,10 +17,10 @@ interface EducationEntry {
 
 const educationData: EducationEntry[] = [
   {
-    institution: 'Indian Institute of Technology, Patna',
-    degree: 'Master of Technology in Computer Science',
-    score: 'Jun 2026 – Present',
-    scoreLabel: 'Dates',
+    institution: 'Indian Institute of Technology Patna',
+    degree: 'Master of Technology (M.Tech) in Computer Science',
+    dates: 'June 2026 – Present',
+    score: '9/10',
     iconColor: '#a78bfa',
     glowColor: 'rgba(167, 139, 250, 0.4)',
     gradientFrom: 'from-violet-400',
@@ -28,9 +28,9 @@ const educationData: EducationEntry[] = [
   },
   {
     institution: 'Lovely Professional University',
-    degree: 'Bachelor of Technology in Computer Science · Aug 2022 – Jul 2025',
-    score: '8.2',
-    scoreLabel: 'CGPA',
+    degree: 'Bachelor of Technology (B.Tech) in Computer Science and Engineering',
+    dates: 'August 2022 – July 2025',
+    score: '8.2/10',
     iconColor: '#3b82f6',
     glowColor: 'rgba(59, 130, 246, 0.4)',
     gradientFrom: 'from-blue-500',
@@ -39,22 +39,12 @@ const educationData: EducationEntry[] = [
   {
     institution: 'Government Polytechnic Gaya',
     degree: 'Diploma',
-    score: '75%',
-    scoreLabel: 'Score',
+    dates: 'April 2018 – March 2021',
+    score: '8.2/10',
     iconColor: '#06b6d4',
     glowColor: 'rgba(6, 182, 212, 0.4)',
     gradientFrom: 'from-cyan-500',
     gradientTo: 'to-cyan-400',
-  },
-  {
-    institution: 'GEMS English School',
-    degree: 'Matriculation',
-    score: '84%',
-    scoreLabel: 'Score',
-    iconColor: '#a855f7',
-    glowColor: 'rgba(168, 85, 247, 0.4)',
-    gradientFrom: 'from-purple-500',
-    gradientTo: 'to-purple-400',
   },
 ];
 
@@ -126,11 +116,7 @@ function TimelineCard({
               className="text-xs font-medium uppercase tracking-widest"
               style={{ color: entry.iconColor }}
             >
-              {entry.degree === 'Matriculation'
-                ? 'School'
-                : entry.degree === 'Diploma'
-                  ? 'Polytechnic'
-                  : 'University'}
+              {entry.dates}
             </span>
           </div>
 
@@ -147,7 +133,7 @@ function TimelineCard({
           {/* Score */}
           <div className="flex items-center gap-2">
             <span className="text-xs font-medium uppercase tracking-wider text-slate-500">
-              {entry.scoreLabel}
+              CGPA
             </span>
             <span
               className={`bg-gradient-to-r ${entry.gradientFrom} ${entry.gradientTo} bg-clip-text text-xl font-bold text-transparent`}

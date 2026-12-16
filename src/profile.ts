@@ -1,6 +1,7 @@
 export const profile = {
   name: 'Avishekh Raj',
-  headline: 'Software Developer at Wipro',
+  headline: '.NET Developer at Wipro',
+  email: 'avishekhraj.tech@gmail.com',
   location: 'Hyderabad, Telangana, India',
   github: 'https://github.com/avishekhraj9',
   instagram: 'https://www.instagram.com/avishekhraj/',
