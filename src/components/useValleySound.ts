@@ -19,7 +19,6 @@ async function loadTrack(context: AudioContext, path: string, cutoff: number, si
   filter.frequency.value = cutoff;
   filter.Q.value = -3;
   source.connect(filter).connect(level).connect(context.destination);
-  source.start();
   return { source, level: level.gain };
 }
 
@@ -27,7 +26,8 @@ type Track = Awaited<ReturnType<typeof loadTrack>>;
 
 export default function useValleySound() {
   const [state, setState] = useState<'off' | 'loading' | 'ready' | 'on' | 'error'>('loading');
-  const active = useRef<{ context: AudioContext; abort: AbortController; engine?: Track; river?: Track } | null>(null);
+  const active = useRef<{ context: AudioContext; abort: AbortController; play: () => void; engine?: Track; river?: Track } | null>(null);
+  const muted = useRef(false);
   const distance = useRef(0);
 
   const updateSound = useCallback((progress: number, throttle: number) => {
@@ -51,27 +51,39 @@ export default function useValleySound() {
     window.setTimeout(() => void audio.context.close(), 140);
   }, []);
 
-  const start = useCallback(async () => {
+  const start = useCallback(async (requested = false) => {
     if (active.current) return;
     const abort = new AbortController();
     try {
       const context = new AudioContext();
-      active.current = { context, abort };
+      let playing = false;
       const sync = () => {
-        if (active.current?.context !== context || !active.current.river) return;
-        setState(context.state === 'running' ? 'on' : 'ready');
+        const audio = active.current;
+        if (audio?.context !== context || !audio.river || !audio.engine) return;
+        if (requested && !playing) {
+          playing = true;
+          audio.river.source.start();
+          audio.engine.source.start();
+          audio.river.level.setTargetAtTime(.105, context.currentTime, .75);
+          updateSound(distance.current, 0);
+        }
+        setState(playing && context.state === 'running' ? 'on' : 'ready');
       };
+      const play = () => {
+        requested = true;
+        if (context.state !== 'running') void context.resume().catch(sync);
+        sync();
+      };
+      active.current = { context, abort, play };
       context.addEventListener('statechange', sync, { signal: abort.signal });
-      // Some browsers keep resume() pending until a trusted gesture. Decode in parallel.
-      void context.resume().catch(sync);
+      // Decode ahead of the first scroll, keeping both loops silent until requested.
+      if (requested) play();
       const [river, engine] = await Promise.all([
         loadTrack(context, '/audio/river.mp3', 1650, abort.signal),
         loadTrack(context, '/audio/exhaust.wav', 360, abort.signal),
       ]);
       if (abort.signal.aborted) return;
-      active.current = { context, abort, river, engine };
-      river.level.setTargetAtTime(.105, context.currentTime, .75);
-      updateSound(distance.current, 0);
+      active.current = { context, abort, play, river, engine };
       sync();
     } catch {
       if (abort.signal.aborted) return;
@@ -91,11 +103,23 @@ export default function useValleySound() {
       if (document.hidden) void active.current?.context.suspend();
       else resume();
     };
+    // A wheel event alone may not unlock Web Audio. Retry on the next gesture.
+    const firstScroll = () => {
+      if (document.hidden || muted.current) return;
+      if (!active.current) void start(true);
+      else active.current.play();
+    };
+    const listeners = new AbortController();
+    const options = { passive: true, signal: listeners.signal };
     const frame = requestAnimationFrame(() => void start());
+    window.addEventListener('scroll', firstScroll, { ...options, once: true });
+    document.addEventListener('touchend', resume, options);
+    document.addEventListener('pointerdown', resume, options);
     document.addEventListener('visibilitychange', visibility);
     document.addEventListener('click', resume);
     document.addEventListener('keydown', resume);
     return () => {
+      listeners.abort();
       cancelAnimationFrame(frame);
       document.removeEventListener('visibilitychange', visibility);
       document.removeEventListener('click', resume);
@@ -106,13 +130,15 @@ export default function useValleySound() {
 
   function toggle() {
     if (state === 'ready' && active.current) {
-      void active.current.context.resume().catch(() => setState('error'));
+      active.current.play();
     } else if (active.current) {
+      muted.current = true;
       stop();
       setState('off');
     } else {
+      muted.current = false;
       setState('loading');
-      void start();
+      void start(true);
     }
   }
 
