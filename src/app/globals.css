@@ -252,9 +252,8 @@ html:has(.palette[open]) { overflow: hidden; }
   width: 54%;
   pointer-events: none;
   z-index: -1;
-  transform-origin: right top;
   background: #142947 url('/pahalgam-road.png') center / 100% 100% no-repeat;
-  transform: scale(1.06);
+  overflow: hidden;
   mask-image: linear-gradient(90deg,transparent,#0004 13%,black 32%);
 }
 .ride::after {
@@ -262,6 +261,12 @@ html:has(.palette[open]) { overflow: hidden; }
   position: absolute;
   inset: 0;
   background: linear-gradient(180deg,#1026454d,transparent 36%,#052c3826 68%,#03172a80);
+}
+.valley-floor {
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  will-change: transform;
 }
 .ride canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .grazing-deer {
@@ -425,4 +430,29 @@ main section:not(.intro) .bg-clip-text:not(h2) {
   main section:not(.intro) p { font-size: 14px; }
   #skills .panel .gap-3 { gap: 7px; }
   #skills .panel .shrink-0 { width: 30px; height: 30px; }
+}
+
+.sound-toggle {
+  position: fixed;
+  z-index: 35;
+  top: 26px;
+  left: var(--edge);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 50px;
+  padding: 0 18px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ice);
+}
+.sound-toggle svg { font-size: 18px; }
+.sound-toggle:hover { background-color: #ffffff30; }
+@media (max-width: 980px) {
+  .sound-toggle { top: 18px; height: 46px; }
+}
+@media (max-width: 420px) {
+  .sound-toggle { width: 46px; padding: 0; }
+  .sound-toggle span { display: none; }
 }
